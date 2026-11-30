@@ -238,6 +238,8 @@ def _parse_xnc_program(code: str, program_xml: str, side: str | None) -> XncOp:
                 tools[name] = float(d)
         elif tag == "var":
             name, expr = el.get("name"), el.get("expr")
+            if el.get("comment"):
+                op.notes.append(el.get("comment") or "")
             if name and expr:
                 env[name] = _eval_expr(expr, env)
         elif tag == "bf":

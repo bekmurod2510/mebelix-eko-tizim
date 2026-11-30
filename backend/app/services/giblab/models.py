@@ -178,6 +178,7 @@ class XncOp:
     edge_bores: list[dict[str, Any]] = field(default_factory=list)  # {side, pos, z, d, dp, thru}
     grooves: list[dict[str, Any]] = field(default_factory=list)  # {x1, y1, x2, y2, dp, t}
     mills: list[list[dict[str, Any]]] = field(default_factory=list)  # contours: [{op, x, y, cx, cy, dir, dp}]
+    notes: list[str] = field(default_factory=list)  # `<var comment>` izohlari (figurali kromka `[mx2|…]` — figura.py)
     unknown_tags: set[str] = field(default_factory=set)  # dasturda o'qilmagan teglar (ogohlantirish uchun)
 
     def paths(self, tur: Literal["paz", "freza"]) -> list[list[tuple[float, float]]]:

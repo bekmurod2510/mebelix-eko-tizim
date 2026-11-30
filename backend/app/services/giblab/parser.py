@@ -203,6 +203,36 @@ def _build_part(
     )
 
 
+def _lentalar(operations: list[ET.Element], bands: dict[int, ET.Element]) -> dict[str, dict[str, object]]:
+    """Kromka lentalari: nom (kichik harf) va `@operation#N` → {ref, symbol, name} — figurali qirra kromkasi uchun."""
+    out: dict[str, dict[str, object]] = {}
+    for op_el in operations:
+        if op_el.get("typeId") != "EL":
+            continue
+        mat = _base_material(op_el)
+        band = bands.get(_i(mat, "id")) if mat is not None else None
+        nom = ((band.get("name") if band is not None else None) or op_el.get("typeName") or "").strip()
+        ref = f"@operation#{_i(op_el, 'id')}"
+        e: dict[str, object] = {"ref": ref, "symbol": op_el.get("elSymbol") or "", "name": nom}
+        out[ref] = e
+        for n in (nom, op_el.get("typeName") or ""):
+            if n.strip():
+                out.setdefault(n.strip().lower(), e)
+    return out
+
+
+def _figura(
+    part: ParsedPart, raw: str | None, lentalar: dict[str, dict[str, object]]
+) -> dict[str, object] | None:
+    """Figura hisobi yuklashni to'xtatmasin: xato bo'lsa detal oddiy to'rtburchak bo'lib qoladi."""
+    from . import figura
+
+    try:
+        return figura.compute(part, raw, lentalar)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _allowance_warning(products_goods: list[ET.Element], operations: list[ET.Element]) -> str | None:
     """Ishlov qo'shimchasi (припуск) bo'lsa ogohlantirish matni, aks holda None.
 
@@ -414,6 +444,13 @@ def parse_project(content: bytes, *, check_ids: bool = True) -> ParsedProject:
     # --- operations ---
     label_counter = 0  # file-global: matches GibSaw print order
     xnc_ops_by_part: dict[int, list] = {}
+    mx_figure = {
+        _i(p, "id"): p.get("mxFigure") or p.get("part.mxFigure")
+        for g in products_goods
+        for p in g.findall("part")
+        if p.get("mxFigure") or p.get("part.mxFigure")
+    }
+    lentalar = _lentalar(operations, bands)
 
     for op_el in operations:
         type_id = op_el.get("typeId")
@@ -457,6 +494,7 @@ def parse_project(content: bytes, *, check_ids: bool = True) -> ParsedProject:
             project.warnings.append(f"XNC operatsiya noma'lum detalga ishora qiladi: part id={pid}")
             continue
         target.xnc_ops = merge_xnc_ops(ops)
+        target.figure = _figura(target, mx_figure.get(pid), lentalar)
 
     # --- generation detection ---
     has_blob = any(c.data_blob for c in project.cut_ops)
