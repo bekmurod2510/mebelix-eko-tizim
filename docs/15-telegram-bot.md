@@ -102,7 +102,7 @@ bog'lanishi mumkin.
 | `TELEGRAM_BOT_TOKEN` | BotFather tokeni; bo'sh — modul o'chiq |
 | `TELEGRAM_PUBLIC_URL` | backendning internetdagi manzili (`https://…`) — webhook |
 | `TELEGRAM_MINIAPP_URL` | frontend manzili (`https://…`); bo'sh — tugma chiqmaydi, bot faqat chatda |
-| `CORS_ORIGINS` | frontend boshqa domenda bo'lsa uning manzili ham kiritiladi |
+| `CORS_ORIGINS` | frontend API'ga BOSHQA domendan murojaat qilsa uning manzili — aynan, oxirida `/` siz (satr to'liq solishtiriladi) |
 
 ```bash
 cd backend
@@ -120,11 +120,16 @@ Telegram webhook va mini-ilova uchun `https` shart:
 cloudflared tunnel --url http://127.0.0.1:8000      # backend → https://<nom>.trycloudflare.com
 ```
 
-`TELEGRAM_PUBLIC_URL` ga shu manzil, frontend (masalan Vercel, ildiz papka `frontend`, `vercel.json` bor) ga
-`VITE_API_URL` = shu manzil, `TELEGRAM_MINIAPP_URL` va `CORS_ORIGINS` ga frontend manzili, keyin `sozla`.
+`TELEGRAM_PUBLIC_URL` ga shu manzil. Frontend — masalan Vercel (ildiz papka `frontend`). `frontend/vercel.json`
+ikki ish qiladi: `/api/*` ni tunnelga uzatadi (`rewrites` — prodda Caddy qiladigan ish) va build'ni
+`VITE_API_URL` bo'sh holda yuritadi (prod bilan bir xil: sahifa va API bitta domenda). Bitta domen shart:
+kirish cookie'si `SameSite=Strict`, API boshqa domenda bo'lsa brauzer uni saqlamaydi va xodim kira olmaydi
+(mini-ilovaga ta'siri yo'q — u cookie ishlatmaydi). `TELEGRAM_MINIAPP_URL` ga Vercel manzili, keyin `sozla`.
 
-⚠️ Tez tunnel manzili har ochilganda O'ZGARADI: `TELEGRAM_PUBLIC_URL` → `sozla`, Vercel'da `VITE_API_URL` → qayta
-deploy (`VITE_*` build vaqtida olinadi). Barqaror manzil — Cloudflare'da nomli tunnel.
+⚠️ Tez tunnel manzili har ochilganda O'ZGARADI: `TELEGRAM_PUBLIC_URL` → `sozla`; `frontend/vercel.json` dagi
+`destination` → commit + push (Vercel o'zi qayta deploy qiladi). Barqaror manzil — Cloudflare'da nomli tunnel.
+`vercel.json` dagi tunnel manzili faqat sinov uchun: asosiy repoga shu holda qo'shilmaydi. Vercel
+sozlamasidagi `VITE_API_URL` ishlatilmaydi — build buyrug'i uni bo'sh qilib qo'yadi.
 
 Demo ma'lumot (bitta mijoz, har holatda bittadan buyurtma; raqam — botga yuboriladigan Telegram raqami):
 
