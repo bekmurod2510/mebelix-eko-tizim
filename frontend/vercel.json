@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://rated-edward-equally-fifth.trycloudflare.com/api/:path*"
+      "destination": "https://imagination-communication-governing-disciplinary.trycloudflare.com/api/:path*"
     },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
