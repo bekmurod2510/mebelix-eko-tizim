@@ -46,6 +46,7 @@ obuna (ko'p ijarachi, har obunachi alohida baza) va mijoz serverida o'rnatish.
 | 9 Yo'riqnomalar: kassir, omborchi, moliyachi, direktor (dasturda `/yoriqnoma`) | tayyor | pastda |
 | 2.4 Mustahkamlik (prototip darajasi: baza cheklovlari, o'zgarmas jurnal, solishtirish, storno, ikki kalit, qulf chegarasi) | tayyor, lokal sinalgan | pastda |
 | 12 Kroyni MX dan MES ga yuborish: tugma, qulf, versiya, farq, texnolog oynasiga qaytish | tayyor, MX klon bilan sinalgan | pastda |
+| 15 Mijoz Telegram boti va mini-ilovasi: telefon bilan bog'lanish, buyurtmalar, holat xabarnomasi | tayyor, lokal sinalgan (orakl 43/43) | [docs/15](../15-telegram-bot.md) |
 
 ### 1a — nima qo'shildi
 

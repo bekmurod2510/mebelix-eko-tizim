@@ -598,6 +598,8 @@ export const AUDIT_ACTION_LABELS: Record<string, string> = {
   badge_queued: "beyjik chop etishga yuborildi",
   reason_set: "to'xtash sababi kiritildi",
   locked: "sabab bilan qulflandi",
+  tg_linked: "Telegram hisobi bog'landi",
+  tg_unlinked: "Telegram hisobi uzildi",
 }
 
 /** Skan xato kodlari — backend `services/scanning.py` `ScanRejected` docstring'i

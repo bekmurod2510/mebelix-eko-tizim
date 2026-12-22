@@ -10,6 +10,7 @@ import asyncio
 import contextlib
 import json
 import logging
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -62,6 +63,10 @@ class WsManager:
     clients: list[WsClient] = field(default_factory=list)
     redis: Redis | None = None
     _listener: asyncio.Task[None] | None = None
+    #: Server ICHIDAGI tinglovchilar (mijoz botining xabarnomasi): har hodisada chaqiriladi. Hodisa Redis orqali
+    #: HAR ishchiga keladi, ya'ni tinglovchi ham har ishchida ishlaydi — takrorni o'zi bostiradi.
+    hooks: list[Callable[[dict[str, Any]], Awaitable[None]]] = field(default_factory=list)
+    _hook_tasks: set[asyncio.Task[None]] = field(default_factory=set)
 
     async def connect(self, client: WsClient) -> None:
         await client.socket.accept()
@@ -83,7 +88,19 @@ class WsManager:
                 logger.exception("WS publish Redis xatosi — lokal yetkazishga o'tildi")
         await self._dispatch(event)
 
+    async def _run_hook(self, hook: Callable[[dict[str, Any]], Awaitable[None]], event: dict[str, Any]) -> None:
+        try:
+            await hook(event)
+        except Exception:
+            logger.exception("WS hodisa tinglovchisi yiqildi (%s)", event.get("type"))
+
     async def _dispatch(self, event: dict[str, Any]) -> None:
+        # Tinglovchilar ALOHIDA vazifada: sekin tashqi so'rov (Telegram) terminal fan-out'ini to'xtatmasin.
+        # Vazifaga kuchli havola shart — loop faqat kuchsiz havola saqlaydi va GC uni o'rtasida yig'ib ketardi.
+        for hook in self.hooks:
+            task = asyncio.create_task(self._run_hook(hook, event))
+            self._hook_tasks.add(task)
+            task.add_done_callback(self._hook_tasks.discard)
         # Snapshot SHART: `send_json` await'i paytida uzilgan mijoz
         # `disconnect()` bilan ro'yxatni siljitadi va jonli ro'yxat ustidagi
         # sikl keyingi ULANGAN mijozni jimgina o'tkazib yuboradi.

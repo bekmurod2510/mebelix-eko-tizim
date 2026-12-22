@@ -12,6 +12,9 @@ const handleApiError = (error: Error) => {
       // (main.tsx dagi interceptor butun `/login/*` ni chetlab o'tadi, lekin
       // uning vazifasi boshqa — yiqilgan refresh'ni qayta refresh qilmaslik.)
       !error.config?.url?.includes("/login/access-token") &&
+      // Mijoz mini-ilovasi MES sessiyasidan foydalanmaydi: undagi 401 «Telegram
+      // imzosi eskirdi» degani — mijozni xodimlar kirish ekraniga otib bo'lmaydi.
+      !error.config?.url?.includes("/tg/app/") &&
       window.location.pathname !== "/login"
     ) {
       queryClient.clear()

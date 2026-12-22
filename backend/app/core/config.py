@@ -103,6 +103,16 @@ class Settings(BaseSettings):
     #: MX `MEBELIX_JWT_AUDIENCE` bilan bir xil (bo'sh — tekshirilmaydi)
     MX_SSO_AUDIENCE: str | None = None
 
+    # === Mijoz Telegram boti va mini-ilovasi (docs/15) ===
+    #: BotFather tokeni. Bo'sh — bot ham, mini-ilova API'si ham o'chiq (503)
+    TELEGRAM_BOT_TOKEN: SecretStr | None = None
+    #: Backendning INTERNETDAN ko'rinadigan manzili (`https://...`, oxirida `/` yo'q): Telegram webhook shu yerga
+    #: keladi. Lokal sinovda — cloudflared tunnel manzili
+    TELEGRAM_PUBLIC_URL: str | None = None
+    #: Mini-ilova (frontend) manzili, `https://...`: «Ilovani ochish» tugmasi `<shu>/tg` ni ochadi.
+    #: Bo'sh — bot faqat chatda ishlaydi (tugma chiqmaydi)
+    TELEGRAM_MINIAPP_URL: str | None = None
+
     # === Process role (EKO TIZIM TZ §2.2) ===
     API_ROLE: ProcessRole = ProcessRole.ALL
 
@@ -118,7 +128,7 @@ class Settings(BaseSettings):
     #: Obunachi holati (faol/to'xtatilgan, modullar) jarayon ichida shuncha soniya keshlanadi
     TENANT_CACHE_SECONDS: int = 30
     #: `single` rejimda yoqilgan modullar (`multi` da — obunachi tarifidan)
-    ENABLED_MODULES: list[str] = ["mes", "ombor", "kassa", "moliya", "soliq", "buxgalteriya", "kroy"]
+    ENABLED_MODULES: list[str] = ["mes", "ombor", "kassa", "moliya", "soliq", "buxgalteriya", "kroy", "telegram"]
 
     # === First admin user (created on startup) ===
     ADMIN_NAME: str = "admin"

@@ -5,6 +5,7 @@ from app.modules.moliya.models import MoliyaDavr, MoliyaMijozShart, MoliyaReja
 from app.modules.ombor.models import CatalogItem, StockDoc, StockDocLine, StockLot, StockMovement
 from app.modules.soliq.models import SoliqEsf, SoliqKorxona, SoliqMijoz, SoliqRejim, SoliqSinovOperator
 from app.modules.tannarx.models import AsbobStavka, IshHaqiQator, IshHaqiVedomost, IshStavka, StanokNarx
+from app.modules.telegram.models import TgMijoz
 
 from .andon import AndonEvent
 from .audit import AuditLog
@@ -96,6 +97,7 @@ __all__ = [
     "StockMovement",
     "SystemSetting",
     "TerminalDevice",
+    "TgMijoz",
     "User",
     "WorkSession",
 ]

@@ -13,6 +13,7 @@ import { Route as LayoutRouteImport } from './routes/_layout'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as TabloRouteImport } from './routes/tablo'
 import { Route as TerminalRouteImport } from './routes/terminal'
+import { Route as TgRouteImport } from './routes/tg'
 import { Route as R3dTokenRouteImport } from './routes/3d.$token'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
@@ -70,6 +71,11 @@ const TabloRoute = TabloRouteImport.update({
 const TerminalRoute = TerminalRouteImport.update({
   id: '/terminal',
   path: '/terminal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TgRoute = TgRouteImport.update({
+  id: '/tg',
+  path: '/tg',
   getParentRoute: () => rootRouteImport,
 } as any)
 const R3dTokenRoute = R3dTokenRouteImport.update({
@@ -274,6 +280,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/tablo': typeof TabloRoute
   '/terminal': typeof TerminalRoute
+  '/tg': typeof TgRoute
   '/3d/$token': typeof R3dTokenRoute
   '/admin': typeof LayoutAdminRoute
   '/agents': typeof LayoutAgentsRoute
@@ -317,6 +324,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/tablo': typeof TabloRoute
   '/terminal': typeof TerminalRoute
+  '/tg': typeof TgRoute
   '/3d/$token': typeof R3dTokenRoute
   '/admin': typeof LayoutAdminRoute
   '/agents': typeof LayoutAgentsRoute
@@ -363,6 +371,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/tablo': typeof TabloRoute
   '/terminal': typeof TerminalRoute
+  '/tg': typeof TgRoute
   '/3d/$token': typeof R3dTokenRoute
   '/_layout/admin': typeof LayoutAdminRoute
   '/_layout/agents': typeof LayoutAgentsRoute
@@ -410,6 +419,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/tablo'
     | '/terminal'
+    | '/tg'
     | '/3d/$token'
     | '/admin'
     | '/agents'
@@ -453,6 +463,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/tablo'
     | '/terminal'
+    | '/tg'
     | '/3d/$token'
     | '/admin'
     | '/agents'
@@ -498,6 +509,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/tablo'
     | '/terminal'
+    | '/tg'
     | '/3d/$token'
     | '/_layout/admin'
     | '/_layout/agents'
@@ -544,6 +556,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   TabloRoute: typeof TabloRoute
   TerminalRoute: typeof TerminalRoute
+  TgRoute: typeof TgRoute
   R3dTokenRoute: typeof R3dTokenRoute
   TabloStanoklarRoute: typeof TabloStanoklarRoute
 }
@@ -576,6 +589,13 @@ declare module '@tanstack/react-router' {
       path: '/terminal'
       fullPath: '/terminal'
       preLoaderRoute: typeof TerminalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tg': {
+      id: '/tg'
+      path: '/tg'
+      fullPath: '/tg'
+      preLoaderRoute: typeof TgRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/3d/$token': {
@@ -942,6 +962,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   TabloRoute: TabloRoute,
   TerminalRoute: TerminalRoute,
+  TgRoute: TgRoute,
   R3dTokenRoute: R3dTokenRoute,
   TabloStanoklarRoute: TabloStanoklarRoute,
 }

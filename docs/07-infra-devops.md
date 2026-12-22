@@ -580,6 +580,9 @@ Ya'ni sifat nazorati ikki qatlamli: lokalda pre-commit + `make lint`, remote'da 
 | `VITE_API_TIMEOUT_MS` | `30000` | Axios timeout |
 | `GUNICORN_WORKERS` | `4` | Prod worker soni; odatda `(2 * CPU) + 1` |
 | `SITE_ADDRESS` | `:80` | Caddy listener; domen berilsa auto-HTTPS |
+| `TELEGRAM_BOT_TOKEN` | `""` (bo'sh) | Mijoz boti (docs/15): BotFather tokeni. Bo'sh — bot va mini-ilova API'si o'chiq (503) |
+| `TELEGRAM_PUBLIC_URL` | `""` (bo'sh) | Backendning internetdagi `https` manzili — Telegram webhook shu yerga keladi; o'zgargach `python -m app.commands.telegram sozla` |
+| `TELEGRAM_MINIAPP_URL` | `""` (bo'sh) | Mini-ilova (frontend) `https` manzili; bo'sh — «Ilovada ochish» tugmasi chiqmaydi. Boshqa domenda bo'lsa `CORS_ORIGINS` ga ham kiritiladi |
 | `BRIDGE_TOKEN` | `""` (bo'sh) | **Legacy, ixtiyoriy.** Bridge-agentlar endi admin paneldagi pairing orqali o'z tokenini oladi; bu maydon faqat eski, pairing'gacha o'rnatilgan agent uchun qoldirilgan. Yangi o'rnatishda bo'sh qoladi va chop etish to'liq ishlayveradi |
 
 Eslatma: chop etishga tegishli **majburiy** server sozlamasi yo'q. `BRIDGE_TOKEN` ixtiyoriy legacy, printer env'lari esa umuman server `.env` ida emas (G500-U'da tarmoq porti yo'q, printerni faqat agent ko'radi) — `MES_URL`, `BRIDGE_TOKEN`, `PRINTER_NAME`, `QUEUE_FILE` printerli mashinadagi `%APPDATA%\MebelixAgent\.env` da yashaydi (yuqoridagi "Chop etish infratuzilmasi" bo'limi).

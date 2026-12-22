@@ -81,6 +81,7 @@ const MODULE_LABELS: Record<string, string> = {
   system: "Tizim holati",
   catalog: "Mahsulotlar ombori",
   rezerv: "Rezerv",
+  telegram: "Mijoz boti",
 }
 const MODULE_ORDER = Object.keys(MODULE_LABELS)
 

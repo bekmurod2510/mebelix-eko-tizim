@@ -8,6 +8,9 @@ import { LoginService } from "./client"
 import { client } from "./client/client.gen"
 import "./index.css"
 import { queryClient } from "./lib/queryClient"
+// Yon ta'sir uchun: Telegram mini-ilovasi ochilish ma'lumotini manzil hash'idan
+// router yaratilishidan OLDIN o'qib oladi (sababi faylning o'zida).
+import "./lib/telegram"
 import { routeTree } from "./routeTree.gen"
 import { API_BASE } from "./utils"
 

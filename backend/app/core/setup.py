@@ -28,6 +28,7 @@ from app.core.middleware import RequestLoggingMiddleware
 from app.core.tenancy_middleware import TenantMiddleware
 from app.core.utils.rate_limit import rate_limiter
 from app.core.ws import ws_manager
+from app.modules.telegram import service as telegram
 
 from .config import EnvironmentOption, settings
 from .utils import queue
@@ -190,6 +191,9 @@ def create_application(router: APIRouter) -> FastAPI:
         openapi_url=None,
     )
     application.include_router(router)
+    # Buyurtma holati o'zgarganda mijozga Telegram xabari (docs/15). Hodisalar — mavjud WS oqimi
+    if telegram.on_event not in ws_manager.hooks:
+        ws_manager.hooks.append(telegram.on_event)
     application.add_exception_handler(DBAPIError, _db_error)
     application.add_middleware(RequestLoggingMiddleware)
     application.add_middleware(

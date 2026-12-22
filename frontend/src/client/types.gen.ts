@@ -10003,6 +10003,204 @@ export type TerminalOrderCard = {
 };
 
 /**
+ * TgMe
+ *
+ * Mini-ilovani ochgan odam: kartaga bog'langanmi va kim.
+ */
+export type TgMe = {
+    /**
+     * Linked
+     */
+    linked: boolean;
+    /**
+     * Full Name
+     */
+    full_name: string;
+    /**
+     * Bot Username
+     */
+    bot_username: string;
+};
+
+/**
+ * TgOrderCard
+ *
+ * Ro'yxatdagi bitta buyurtma — mijoz ko'radigan qism (ichki izoh, tannarx, hodimlar YO'Q).
+ */
+export type TgOrderCard = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Number
+     */
+    number: string;
+    /**
+     * Name
+     */
+    name: string | null;
+    status: OrderStatus;
+    /**
+     * Status Label
+     */
+    status_label: string;
+    /**
+     * Deadline
+     */
+    deadline: string | null;
+    /**
+     * Amount
+     */
+    amount: string | null;
+    /**
+     * Paid
+     */
+    paid: string;
+    /**
+     * Debt
+     */
+    debt: string | null;
+    /**
+     * Progress
+     */
+    progress: number | null;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * TgOrderDetail
+ */
+export type TgOrderDetail = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Number
+     */
+    number: string;
+    /**
+     * Name
+     */
+    name: string | null;
+    status: OrderStatus;
+    /**
+     * Status Label
+     */
+    status_label: string;
+    /**
+     * Deadline
+     */
+    deadline: string | null;
+    /**
+     * Amount
+     */
+    amount: string | null;
+    /**
+     * Paid
+     */
+    paid: string;
+    /**
+     * Debt
+     */
+    debt: string | null;
+    /**
+     * Progress
+     */
+    progress: number | null;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Products
+     */
+    products: Array<TgProduct>;
+    /**
+     * Stages
+     */
+    stages: Array<TgStage>;
+    /**
+     * Production Started At
+     */
+    production_started_at: string | null;
+    /**
+     * Completed At
+     */
+    completed_at: string | null;
+    /**
+     * Delivered At
+     */
+    delivered_at: string | null;
+    /**
+     * Cancelled At
+     */
+    cancelled_at: string | null;
+    /**
+     * Packaging
+     */
+    packaging: boolean;
+    /**
+     * Delivery
+     */
+    delivery: boolean;
+    /**
+     * Installation
+     */
+    installation: boolean;
+    /**
+     * Share Token
+     */
+    share_token: string | null;
+};
+
+/**
+ * TgProduct
+ */
+export type TgProduct = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * TgStage
+ *
+ * Ishlab chiqarish bosqichi (post) bo'yicha bajarilish.
+ */
+export type TgStage = {
+    /**
+     * Code
+     */
+    code: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Done
+     */
+    done: number;
+    /**
+     * Total
+     */
+    total: number;
+    /**
+     * Percent
+     */
+    percent: number;
+};
+
+/**
  * Thresholds
  *
  * Rang chegaralari — backend topilmalari ham, sahifa jadvalini bo'yash ham shulardan.
@@ -15101,6 +15299,106 @@ export type KroyPaketYuborishResponses = {
      */
     200: unknown;
 };
+
+export type TgMeData = {
+    body?: never;
+    headers?: {
+        /**
+         * Authorization
+         */
+        authorization?: string | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/v1/tg/app/me';
+};
+
+export type TgMeErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type TgMeError = TgMeErrors[keyof TgMeErrors];
+
+export type TgMeResponses = {
+    /**
+     * Successful Response
+     */
+    200: TgMe;
+};
+
+export type TgMeResponse = TgMeResponses[keyof TgMeResponses];
+
+export type TgOrdersData = {
+    body?: never;
+    headers?: {
+        /**
+         * Authorization
+         */
+        authorization?: string | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/v1/tg/app/orders';
+};
+
+export type TgOrdersErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type TgOrdersError = TgOrdersErrors[keyof TgOrdersErrors];
+
+export type TgOrdersResponses = {
+    /**
+     * Response Tg Orders
+     *
+     * Successful Response
+     */
+    200: Array<TgOrderCard>;
+};
+
+export type TgOrdersResponse = TgOrdersResponses[keyof TgOrdersResponses];
+
+export type TgOrderData = {
+    body?: never;
+    headers?: {
+        /**
+         * Authorization
+         */
+        authorization?: string | null;
+    };
+    path: {
+        /**
+         * Order Id
+         */
+        order_id: number;
+    };
+    query?: never;
+    url: '/api/v1/tg/app/orders/{order_id}';
+};
+
+export type TgOrderErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type TgOrderError = TgOrderErrors[keyof TgOrderErrors];
+
+export type TgOrderResponses = {
+    /**
+     * Successful Response
+     */
+    200: TgOrderDetail;
+};
+
+export type TgOrderResponse = TgOrderResponses[keyof TgOrderResponses];
 
 export type KassaHolatData = {
     body?: never;

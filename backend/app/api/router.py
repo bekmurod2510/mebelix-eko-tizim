@@ -43,6 +43,7 @@ from app.modules.moliya.routes import router as moliya_router
 from app.modules.ombor.routes import berish_router, catalog_router, kroy_router, rezerv_router, sex_router, stock_router
 from app.modules.soliq.routes import router as soliq_router
 from app.modules.tannarx.routes import router as tannarx_router
+from app.modules.telegram.routes import router as telegram_router
 
 v1_router = APIRouter(prefix="/v1")
 v1_router.include_router(health_router)
@@ -77,6 +78,9 @@ v1_router.include_router(sex_router, dependencies=_modul("ombor"))  # sexdan so'
 # MX Kroy (EKO TZ §6, K3/K4): foydalanuvchi emas — xizmat tokeni (`KROY_API_TOKEN`), shuning uchun _protected YO'Q
 v1_router.include_router(kroy_router, dependencies=[Depends(require_module("kroy"))])
 v1_router.include_router(integ_router, dependencies=[Depends(require_module("kroy"))])
+# Mijoz Telegram boti (docs/15): webhook — Telegram siri bilan, mini-ilova — imzolangan `initData` bilan;
+# ikkalasida ham MES sessiyasi yo'q, shuning uchun _protected YO'Q
+v1_router.include_router(telegram_router, dependencies=[Depends(require_module("telegram"))])
 v1_router.include_router(kassa_router, dependencies=_modul("kassa"))  # kassa (EKO TZ §7)
 v1_router.include_router(moliya_router, dependencies=_modul("moliya"))  # moliya (EKO TZ §8)
 v1_router.include_router(soliq_router, dependencies=_modul("soliq"))  # soliq (EKO TZ §9)
